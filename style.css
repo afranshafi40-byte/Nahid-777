@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #1a1a1a; /* ডার্ক ব্যাকগ্রাউন্ড */
+    color: white;
+}
+
+/* Splash Screen Animation */
+#splash-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100vh;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.logo-animation {
+    color: gold;
+    font-size: 3rem;
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.2); opacity: 1; text-shadow: 0 0 20px gold; }
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background-color: #111;
+    border-bottom: 2px solid gold;
+}
+
+.logo {
+    color: gold;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.auth-buttons button {
+    padding: 8px 15px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.login-btn { background-color: transparent; border: 1px solid gold; color: gold; }
+.register-btn { background-color: gold; color: black; }
+
+/* Hero Image Section */
+.hero-section {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.hero-image {
+    width: 90%;
+    max-width: 600px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+/* Game Grid */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* এক লাইনে ৪টি গেম */
+    gap: 15px;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.game-card img {
+    width: 100%;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.game-card img:hover {
+    transform: scale(1.05);
+    border: 2px solid gold;
+}
+
+/* মোবাইল রেস্পন্সিভ */
+@media (max-width: 600px) {
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr); /* মোবাইলে এক লাইনে ২টি */
+    }
+}
